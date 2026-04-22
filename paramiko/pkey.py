@@ -372,7 +372,7 @@ class PKey:
         hashy = hash_func(bytes(self))
         hash_name = hashy.name.upper()
         b64_digest = base64.b64encode(hashy.digest()).decode("ascii")
-        return f"{hash_name}:{b64_digest.strip()}"
+        return f"{hash_name}:{b64_digest.rstrip('=')}"
 
     @property
     def fingerprint(self):
