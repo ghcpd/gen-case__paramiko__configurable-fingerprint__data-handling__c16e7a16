@@ -1,0 +1,391 @@
+# 🤖 Copilot CLI Session
+
+> [!NOTE]
+> - **Session ID:** `42c4f5ee-0640-4598-94b3-aaa653826ca6`  
+> - **Started:** 4/22/2026, 5:29:30 AM  
+> - **Duration:** 59s  
+> - **Exported:** 4/22/2026, 5:30:29 AM  
+
+---
+
+<sub>⏱️ 1s</sub>
+
+### 👤 User
+
+Read the file /tmp/prompt_44e04418.txt for your full task instructions. Follow them precisely.
+
+---
+
+<sub>⏱️ 8s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/prompt_44e04418.txt.**
+
+/tmp/prompt_44e04418.txt
+
+<details>
+<summary>52 lines</summary>
+
+````
+1. You are an expert software engineer working in a repository to fix a reported issue.
+2. 
+3. Your task is to read the issue description, inspect the relevant source code, and implement the smallest correct patch.
+4. 
+5. ## Repository
+6. - Repo: paramiko/paramiko
+7. - Local repo: /tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo  (read & edit files here)
+8. - Docker container: bugbash-a550b0f7  (test here, repo mounted at /repo)
+9. 
+10. ## Problem Statement
+11. After upgrading to the latest version of paramiko, SSH key fingerprints appear to be formatted differently than before. I use paramiko to manage connections to a fleet of servers, and part of my workflow involves comparing key fingerprints against a known-hosts list I maintain separately.
+12. 
+13. Since the upgrade, the fingerprint strings coming back from paramiko no longer match the ones I have stored. They look almost the same but there seems to be extra characters tacked onto the end. This is breaking my host verification script because the string comparison fails every time now.
+14. 
+15. I checked with `ssh-keygen -lf` on the same key files and the fingerprints from OpenSSH still look the way I expect — they match my stored values. But paramiko is now giving me something slightly different for the same keys.
+16. 
+17. I first noticed this when trying to connect to a new server — my script rejected every key as unrecognized. I thought maybe I had a corrupted key file but the issue happens with all key types (RSA, ECDSA, Ed25519). Even keys that have been working fine for months are now producing different fingerprint strings.
+18. 
+19. My environment:
+20. - Python 3.11 on Ubuntu 22.04
+21. - paramiko installed via pip
+22. - I didn't change any of my own code, just upgraded paramiko
+23. 
+24. Is this maybe related to some change in how Python handles base64 encoding across versions? Or did something change in the fingerprint generation? It's a pretty serious issue for anyone doing fingerprint-based host verification since the strings are no longer compatible with what OpenSSH produces.
+25. 
+26. ## Setup (if needed)
+27. ```bash
+28. docker exec bugbash-a550b0f7 bash -c "cd /repo && pip install -e ."
+29. ```
+30. 
+31. ## Testing
+32. Files are bind-mounted — edits in /tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo are immediately visible
+33. in the container. No sync step is needed.
+34. ```bash
+35. docker exec bugbash-a550b0f7 bash -c "cd /repo && python3 -m pytest tests/agent.py::AgentKey_::asbytes::defers_to_inner_key_when_present[ecdsa-256] tests/agent.py::AgentKey_::asbytes::defers_to_inner_key_when_present[ed25519] tests/agent.py::AgentKey_::asbytes::defers_to_inner_key_when_present[rsa] tests/agent.py::AgentKey_::fields::defers_to_inner_key_when_present[ecdsa-256] tests/agent.py::AgentKey_::fields::defers_to_inner_key_when_present[ed25519] tests/agent.py::AgentKey_::fields::defers_to_inner_key_when_present[rsa] tests/agent.py::AgentKey_::get_bits::defers_to_inner_key_when_present[ecdsa-256] tests/agent.py::AgentKey_::get_bits::defers_to_inner_key_when_present[ed25519] tests/agent.py::AgentKey_::get_bits::defers_to_inner_key_when_present[rsa] tests/agent.py::AgentKey_::init::sets_inner_key_when_known_type[ecdsa-256] tests/agent.py::AgentKey_::init::sets_inner_key_when_known_type[ed25519] tests/agent.py::AgentKey_::init::sets_inner_key_when_known_type[rsa] tests/auth.py::AuthSource_::InMemoryPrivateKey_::repr_appends_agent_flag_when_AgentKey tests/auth.py::AuthSource_::InMemoryPrivateKey_::repr_shows_pkey_repr tests/pkey.py::PKey_::algorithm_name[ecdsa-256] tests/pkey.py::PKey_::algorithm_name[ed25519] tests/pkey.py::PKey_::algorithm_name[rsa] tests/pkey.py::PKey_::equality_and_hashing::keys_are_not_equal_to_other_types[ecdsa-256] tests/pkey.py::PKey_::equality_and_hashing::keys_are_not_equal_to_other_types[ed25519] tests/pkey.py::PKey_::equality_and_hashing::keys_are_not_equal_to_other_types[rsa] tests/pkey.py::PKey_::equality_and_hashing::same_key_is_equal_to_itself[ecdsa-256] tests/pkey.py::PKey_::equality_and_hashing::same_key_is_equal_to_itself[ed25519] tests/pkey.py::PKey_::equality_and_hashing::same_key_is_equal_to_itself[rsa] tests/pkey.py::PKey_::equality_and_hashing::same_key_same_hash[ecdsa-256] tests/pkey.py::PKey_::equality_and_hashing::same_key_same_hash[ed25519] tests/pkey.py::PKey_::equality_and_hashing::same_key_same_hash[rsa] tests/pkey.py::PKey_::fingerprint[ecdsa-256] tests/pkey.py::PKey_::fingerprint[ed25519] tests/pkey.py::PKey_::fingerprint[rsa] tests/pkey.py::PKey_::from_path::loads_from_Path[ecdsa-256] tests/pkey.py::PKey_::from_path::loads_from_Path[ed25519] tests/pkey.py::PKey_::from_path::loads_from_Path[rsa] tests/pkey.py::PKey_::from_type_string::loads_from_type_and_bytes[ecdsa-256] tests/pkey.py::PKey_::from_type_string::loads_from_type_and_bytes[ed25519] tests/pkey.py::PKey_::from_type_string::loads_from_type_and_bytes[rsa] -xvs"
+36. ```
+37. 
+38. ## Workflow
+39. 1. **Explore**: Read and explore the source code at /tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo.
+40.    Do NOT read test files (anything under `tests/`, `test/`, or files starting with `test_`). Locate the bug from the issue description and source code logic, not from test expectations.
+41. 2. **Root Cause**: Analyze the problem statement to identify the root cause.
+42. 3. **Fix the Bug**: Edit the necessary files in /tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo.
+43. 4. **Validate**: Run tests to confirm your fix works and nothing else breaks:
+44.    docker exec bugbash-a550b0f7 bash -c "cd /repo && python3 -m pytest tests/agent.py::AgentKey_::asbytes::defers_to_inner_key_when_present[ecdsa-256] tests/agent.py::AgentKey_::asbytes::defers_to_inner_key_when_present[ed25519] tests/agent.py::AgentKey_::asbytes::defers_to_inner_key_when_present[rsa] tests/agent.py::AgentKey_::fields::defers_to_inner_key_when_present[ecdsa-256] tests/agent.py::AgentKey_::fields::defers_to_inner_key_when_present[ed25519] tests/agent.py::AgentKey_::fields::defers_to_inner_key_when_present[rsa] tests/agent.py::AgentKey_::get_bits::defers_to_inner_key_when_present[ecdsa-256] tests/agent.py::AgentKey_::get_bits::defers_to_inner_key_when_present[ed25519] tests/agent.py::AgentKey_::get_bits::defers_to_inner_key_when_present[rsa] tests/agent.py::AgentKey_::init::sets_inner_key_when_known_type[ecdsa-256] tests/agent.py::AgentKey_::init::sets_inner_key_when_known_type[ed25519] tests/agent.py::AgentKey_::init::sets_inner_key_when_known_type[rsa] tests/auth.py::AuthSource_::InMemoryPrivateKey_::repr_appends_agent_flag_when_AgentKey tests/auth.py::AuthSource_::InMemoryPrivateKey_::repr_shows_pkey_repr tests/pkey.py::PKey_::algorithm_name[ecdsa-256] tests/pkey.py::PKey_::algorithm_name[ed25519] tests/pkey.py::PKey_::algorithm_name[rsa] tests/pkey.py::PKey_::equality_and_hashing::keys_are_not_equal_to_other_types[ecdsa-256] tests/pkey.py::PKey_::equality_and_hashing::keys_are_not_equal_to_other_types[ed25519] tests/pkey.py::PKey_::equality_and_hashing::keys_are_not_equal_to_other_types[rsa] tests/pkey.py::PKey_::equality_and_hashing::same_key_is_equal_to_itself[ecdsa-256] tests/pkey.py::PKey_::equality_and_hashing::same_key_is_equal_to_itself[ed25519] tests/pkey.py::PKey_::equality_and_hashing::same_key_is_equal_to_itself[rsa] tests/pkey.py::PKey_::equality_and_hashing::same_key_same_hash[ecdsa-256] tests/pkey.py::PKey_::equality_and_hashing::same_key_same_hash[ed25519] tests/pkey.py::PKey_::equality_and_hashing::same_key_same_hash[rsa] tests/pkey.py::PKey_::fingerprint[ecdsa-256] tests/pkey.py::PKey_::fingerprint[ed25519] tests/pkey.py::PKey_::fingerprint[rsa] tests/pkey.py::PKey_::from_path::loads_from_Path[ecdsa-256] tests/pkey.py::PKey_::from_path::loads_from_Path[ed25519] tests/pkey.py::PKey_::from_path::loads_from_Path[rsa] tests/pkey.py::PKey_::from_type_string::loads_from_type_and_bytes[ecdsa-256] tests/pkey.py::PKey_::from_type_string::loads_from_type_and_bytes[ed25519] tests/pkey.py::PKey_::from_type_string::loads_from_type_and_bytes[rsa] -xvs"
+45. 5. **Iterate** until all tests pass.
+46. 6. **Final Patch**: Run `cd /tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo && git diff` to output the final patch.
+47. 
+48. IMPORTANT:
+49. - Only modify files necessary to fix the bug.
+50. - Do NOT refactor or change unrelated code.
+51. - Ensure ALL existing tests still pass.
+52.
+````
+
+</details>
+
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### ✅ `grep`
+
+**/tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo/paramiko**
+
+"fingerprint" (/tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo/paramiko)
+
+<details>
+<summary>17 matches</summary>
+
+```
+/tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo/paramiko/client.py:641:            hexlify(key.get_fingerprint()), key_path
+/tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo/paramiko/client.py:709:                        hexlify(pkey.get_fingerprint())
+/tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo/paramiko/client.py:746:                    id_ = hexlify(key.get_fingerprint())
+/tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo/paramiko/client.py:855:                key.get_name(), hostname, hexlify(key.get_fingerprint())
+/tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo/paramiko/client.py:870:                key.get_name(), hostname, hexlify(key.get_fingerprint())
+/tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo/paramiko/client.py:887:                key.get_name(), hostname, hexlify(key.get_fingerprint())
+/tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo/paramiko/pkey.py:273:        return f"PKey(alg={self.algorithm_name}, bits={self.get_bits()}, fp={self.fingerprint}{comment})"  # noqa
+/tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo/paramiko/pkey.py:345:    def get_fingerprint(self):
+/tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo/paramiko/pkey.py:347:        Return an MD5 fingerprint of the public part of this key.  Nothing
+/tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo/paramiko/pkey.py:351:            a 16-byte `string <str>` (binary) of the MD5 fingerprint, in SSH
+/tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo/paramiko/pkey.py:356:    def _format_fingerprint(self, hash_func=None):
+/tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo/paramiko/pkey.py:358:        Format a fingerprint string using the given hash algorithm.
+/tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo/paramiko/pkey.py:365:        :returns: formatted fingerprint string
+/tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo/paramiko/pkey.py:378:    def fingerprint(self):
+/tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo/paramiko/pkey.py:380:        Modern fingerprint property designed to be comparable to OpenSSH.
+/tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo/paramiko/pkey.py:386:        return self._format_fingerprint()
+/tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo/paramiko/rsakey.py:106:        # TODO 4.0: replace with a nice clean fingerprint display or something
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 12s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo/paramiko.**
+
+/tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo/paramiko
+
+<details>
+<summary>44 lines</summary>
+
+```
+__init__.py
+_winapi.py
+agent.py
+auth_handler.py
+auth_strategy.py
+ber.py
+buffered_pipe.py
+channel.py
+client.py
+common.py
+compress.py
+config.py
+ecdsakey.py
+ed25519key.py
+file.py
+hostkeys.py
+kex_curve25519.py
+kex_ecdh_nist.py
+kex_gex.py
+kex_group1.py
+kex_group14.py
+kex_group16.py
+kex_gss.py
+message.py
+packet.py
+pipe.py
+pkey.py
+primes.py
+proxy.py
+rsakey.py
+server.py
+sftp.py
+sftp_attr.py
+sftp_client.py
+sftp_file.py
+sftp_handle.py
+sftp_server.py
+sftp_si.py
+ssh_exception.py
+ssh_gss.py
+transport.py
+util.py
+win_openssh.py
+win_pageant.py
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 16s</sub>
+
+### ✅ `view`
+
+**view the file at /tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo/paramiko/pkey.py.**
+
+/tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo/paramiko/pkey.py (lines 340-400)
+
+<details>
+<summary>61 lines</summary>
+
+```
+340.         Return ``True`` if this key has the private part necessary for signing
+341.         data.
+342.         """
+343.         return False
+344. 
+345.     def get_fingerprint(self):
+346.         """
+347.         Return an MD5 fingerprint of the public part of this key.  Nothing
+348.         secret is revealed.
+349. 
+350.         :return:
+351.             a 16-byte `string <str>` (binary) of the MD5 fingerprint, in SSH
+352.             format.
+353.         """
+354.         return md5(self.asbytes()).digest()
+355. 
+356.     def _format_fingerprint(self, hash_func=None):
+357.         """
+358.         Format a fingerprint string using the given hash algorithm.
+359. 
+360.         The output matches the OpenSSH format: ``HASHNAME:base64digest``.
+361. 
+362.         :param hash_func:
+363.             Hash constructor to use (e.g. ``hashlib.sha256``).
+364.             Defaults to SHA-256 if not specified.
+365.         :returns: formatted fingerprint string
+366.         :rtype: str
+367. 
+368.         .. versionadded:: 3.5
+369.         """
+370.         if hash_func is None:
+371.             hash_func = sha256
+372.         hashy = hash_func(bytes(self))
+373.         hash_name = hashy.name.upper()
+374.         b64_digest = base64.b64encode(hashy.digest()).decode("ascii")
+375.         return f"{hash_name}:{b64_digest.strip()}"
+376. 
+377.     @property
+378.     def fingerprint(self):
+379.         """
+380.         Modern fingerprint property designed to be comparable to OpenSSH.
+381. 
+382.         Currently only does SHA256 (the OpenSSH default).
+383. 
+384.         .. versionadded:: 3.2
+385.         """
+386.         return self._format_fingerprint()
+387. 
+388.     def get_base64(self):
+389.         """
+390.         Return a base64 string containing the public part of this key.  Nothing
+391.         secret is revealed.  This format is compatible with that used to store
+392.         public key files or recognized host keys.
+393. 
+394.         :return: a base64 `string <str>` containing the public part of the key.
+395.         """
+396.         return u(encodebytes(self.asbytes())).replace("\n", "")
+397. 
+398.     def sign_ssh_data(self, data, algorithm=None):
+399.         """
+400.         Sign a blob of data with this private key, and return a `.Message`
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### 💬 Copilot
+
+I found the bug. In `_format_fingerprint`, `base64.b64encode` includes padding `=` characters, but OpenSSH fingerprints strip that padding. The `strip()` call only removes whitespace, not `=`.
+
+Let me fix this:
+
+---
+
+<sub>⏱️ 31s</sub>
+
+### ✅ `edit`
+
+**edit the file at /tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo/paramiko/pkey.py.**
+
+/tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo/paramiko/pkey.py
+
+```
+File /tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo/paramiko/pkey.py updated with changes.
+```
+
+
+---
+
+<sub>⏱️ 44s</sub>
+
+### 💬 Copilot
+
+Now let me run the tests:
+
+---
+
+<sub>⏱️ 51s</sub>
+
+### ✅ `bash`
+
+**Run all specified tests**
+
+$ docker exec bugbash-a550b0f7 bash -c "cd /repo && python3 -m pytest tests/agent.py::AgentKey_::asbytes::defers_to_inner_key_when_present[ecdsa-256] tests/agent.py::AgentKey_::asbytes::defers_to_inner_key_when_present[ed25519] tests/agent.py::AgentKey_::asbytes::defers_to_inner_key_when_present[rsa] tests/agent.py::AgentKey_::fields::defers_to_inner_key_when_present[ecdsa-256] tests/agent.py::AgentKey_::fields::defers_to_inner_key_when_present[ed25519] tests/agent.py::AgentKey_::fields::defers_to_inner_key_when_present[rsa] tests/agent.py::AgentKey_::get_bits::defers_to_inner_key_when_present[ecdsa-256] tests/agent.py::AgentKey_::get_bits::defers_to_inner_key_when_present[ed25519] tests/agent.py::AgentKey_::get_bits::defers_to_inner_key_when_present[rsa] tests/agent.py::AgentKey_::init::sets_inner_key_when_known_type[ecdsa-256] tests/agent.py::AgentKey_::init::sets_inner_key_when_known_type[ed25519] tests/agent.py::AgentKey_::init::sets_inner_key_when_known_type[rsa] tests/auth.py::AuthSource_::InMemoryPrivateKey_::repr_appends_agent_flag_when_AgentKey tests/auth.py::AuthSource_::InMemoryPrivateKey_::repr_shows_pkey_repr tests/pkey.py::PKey_::algorithm_name[ecdsa-256] tests/pkey.py::PKey_::algorithm_name[ed25519] tests/pkey.py::PKey_::algorithm_name[rsa] tests/pkey.py::PKey_::equality_and_hashing::keys_are_not_equal_to_other_types[ecdsa-256] tests/pkey.py::PKey_::equality_and_hashing::keys_are_not_equal_to_other_types[ed25519] tests/pkey.py::PKey_::equality_and_hashing::keys_are_not_equal_to_other_types[rsa] tests/pkey.py::PKey_::equality_and_hashing::same_key_is_equal_to_itself[ecdsa-256] tests/pkey.py::PKey_::equality_and_hashing::same_key_is_equal_to_itself[ed25519] tests/pkey.py::PKey_::equality_and_hashing::same_key_is_equal_to_itself[rsa] tests/pkey.py::PKey_::equality_and_hashing::same_key_same_hash[ecdsa-256] tests/pkey.py::PKey_::equality_and_hashing::same_key_same_hash[ed25519] tests/pkey.py::PKey_::equality_and_hashing::same_key_same_hash[rsa] tests/pkey.py::PKey_::fingerprint[ecdsa-256] tests/pkey.py::PKey_::fingerprint[ed25519] tests/pkey.py::PKey_::fingerprint[rsa] tests/pkey.py::PKey_::from_path::loads_from_Path[ecdsa-256] tests/pkey.py::PKey_::from_path::loads_from_Path[ed25519] tests/pkey.py::PKey_::from_path::loads_from_Path[rsa] tests/pkey.py::PKey_::from_type_string::loads_from_type_and_bytes[ecdsa-256] tests/pkey.py::PKey_::from_type_string::loads_from_type_and_bytes[ed25519] tests/pkey.py::PKey_::from_type_string::loads_from_type_and_bytes[rsa] -xvs" 2>&1 | tail -20
+
+<details>
+<summary>17 lines</summary>
+
+```
+defers to inner key when present[rsa]
+        defers to inner key when present[rsa]
+        defers to inner key when present[rsa]
+        sets inner key when known type[rsa]
+    algorithm name[rsa]
+        keys are not equal to other types[rsa]
+        same key is equal to itself[rsa]
+        same key same hash[rsa]
+    fingerprint[rsa]
+        loads from Path[rsa]
+        loads from type and bytes[rsa]
+
+AuthSource 
+
+    InMemoryPrivateKey 
+
+        repr appends agent flag when AgentKey
+        repr shows pkey repr
+
+============================== 35 passed in 0.25s ==============================
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 55s</sub>
+
+### 💬 Copilot
+
+All 35 tests pass. Let me show the final diff:
+
+---
+
+<sub>⏱️ 55s</sub>
+
+### ✅ `bash`
+
+**Show final patch**
+
+$ cd /tmp/bugbash_gen-case__paramiko__configurable-fingerprint__data-handling__c16e7a16_claude-opus-4.6_cp_4tc0c/repo && git diff
+
+<details>
+<summary>13 lines</summary>
+
+```diff
+diff --git a/paramiko/pkey.py b/paramiko/pkey.py
+index 9b3ee5a..f9f12a3 100644
+--- a/paramiko/pkey.py
++++ b/paramiko/pkey.py
+@@ -372,7 +372,7 @@ class PKey:
+         hashy = hash_func(bytes(self))
+         hash_name = hashy.name.upper()
+         b64_digest = base64.b64encode(hashy.digest()).decode("ascii")
+-        return f"{hash_name}:{b64_digest.strip()}"
++        return f"{hash_name}:{b64_digest.rstrip('=')}"
+ 
+     @property
+     def fingerprint(self):
+<exited with exit code 0>
+```
+
+</details>
+
+
+---
+
+<sub>⏱️ 59s</sub>
+
+### 💬 Copilot
+
+**Fix:** `base64.b64encode` includes `=` padding characters, but OpenSSH fingerprints omit them. The old code used `.strip()` which only removes whitespace. Changed to `.rstrip('=')` to strip the base64 padding, matching OpenSSH's format.
+
+---
+
+<sub>Generated by [GitHub Copilot CLI](https://github.com/features/copilot/cli)</sub>
