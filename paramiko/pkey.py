@@ -357,7 +357,8 @@ class PKey:
         """
         Format a fingerprint string using the given hash algorithm.
 
-        The output matches the OpenSSH format: ``HASHNAME:base64digest``.
+        The output matches the OpenSSH format: ``HASHNAME:base64digest``,
+        where the base64 portion is emitted without ``=`` padding.
 
         :param hash_func:
             Hash constructor to use (e.g. ``hashlib.sha256``).
@@ -372,7 +373,7 @@ class PKey:
         hashy = hash_func(bytes(self))
         hash_name = hashy.name.upper()
         b64_digest = base64.b64encode(hashy.digest()).decode("ascii")
-        return f"{hash_name}:{b64_digest.strip()}"
+        return f"{hash_name}:{b64_digest.rstrip('=')}"
 
     @property
     def fingerprint(self):
